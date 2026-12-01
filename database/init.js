@@ -65,6 +65,11 @@ async function initializeDatabase() {
             CREATE INDEX IF NOT EXISTS idx_assignments_user_id
             ON assignments(user_id);
         `);
+        
+        await pool.query(`
+            CREATE INDEX IF NOT EXISTS idx_reminder_history_user
+            ON reminder_history(user_id, notification_date DESC);
+        `);
 
         await pool.query(`
             CREATE INDEX IF NOT EXISTS idx_exams_user_date
